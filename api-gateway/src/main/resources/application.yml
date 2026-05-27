@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: api-gateway
+
+server:
+  port: ${API_GATEWAY_PORT:8080}
+
+gateway:
+  ingest-url:  ${DATA_INGESTION_URL:http://data-ingestion:8081}
+  predict-url: ${PREDICTION_SERVICE_URL:http://prediction-service:8083}
+  sip-url:     ${SIP_SERVICE_URL:http://sip-service:8084}
+  rag-url:     ${RAG_ENGINE_URL:http://rag-engine:8082}
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

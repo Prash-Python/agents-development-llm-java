@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: prediction-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:stockpredict}
+    username: ${POSTGRES_USER:stockuser}
+    password: ${POSTGRES_PASSWORD:stockpass}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PREDICTION_SERVICE_PORT:8083}
+
+prediction:
+  rag:
+    base-url: ${RAG_ENGINE_URL:http://rag-engine:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

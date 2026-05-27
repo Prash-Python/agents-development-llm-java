@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: data-ingestion
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:stockpredict}
+    username: ${POSTGRES_USER:stockuser}
+    password: ${POSTGRES_PASSWORD:stockpass}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${DATA_INGESTION_PORT:8081}
+
+stocks:
+  yahoo:
+    base-url: ${YAHOO_BASE_URL:https://query1.finance.yahoo.com}
+  symbols: ${STOCK_SYMBOLS:AAPL,MSFT,GOOGL,TSLA,RELIANCE.NS}
+  poll:
+    delay-ms: ${POLL_DELAY_MS:15000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

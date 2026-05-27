@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: sip-service
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:stockpredict}
+    username: ${POSTGRES_USER:stockuser}
+    password: ${POSTGRES_PASSWORD:stockpass}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SIP_SERVICE_PORT:8084}
+
+sip:
+  prediction:
+    base-url: ${PREDICTION_SERVICE_URL:http://prediction-service:8083}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
